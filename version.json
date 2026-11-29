@@ -16,8 +16,15 @@
     "mcVer" : "26.2"
   }, {
     "version" : "1.6.4",
-    "latest" : true,
+    "latest": false,
     "release" : true,
     "mcVer" : "26.2"
-  } ]
+  },
+    {
+      "version": "1.6.5-BETA",
+      "latest": true,
+      "release": true,
+      "mcVer": "26.2"
+    }
+  ]
 }

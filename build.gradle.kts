@@ -311,7 +311,7 @@ val versionTask = tasks.register<Exec>("versionAdd") {
         "src/scripts/Version.main.kts",
         version.toString(),
         "true",
-        libs.versions.mc.ver
+        libs.versions.mc.ver.get()
     )
 }
 
