@@ -24,6 +24,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.context.CommandContext
 import kotlinx.coroutines.launch
+import net.chariskar.breakthemod.Breakthemod
 import net.chariskar.breakthemod.client.api.BaseCommand
 import net.chariskar.breakthemod.client.modules.StaffCacheHandler
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
@@ -51,8 +52,12 @@ object OnlineStaff : BaseCommand(
                         Command { context: CommandContext<FabricClientCommandSource> ->
                             if (!isModEnabled()) return@Command 0
 
-                            val arg: String = context.getArgument("api", String::class.java)
-                            return@Command exec(arg == "api")
+                            val arg = context.getArgument("api", String::class.java) == "api"
+                            if (Breakthemod.apiKeyPresent) {
+                                sendError("No API key present.")
+                                return@Command 0
+                            }
+                            return@Command exec(arg)
                         }
                     )
                 )
@@ -64,6 +69,8 @@ object OnlineStaff : BaseCommand(
                 )
         )
     }
+
+    override fun preRequisites(ctx: CommandContext<FabricClientCommandSource>): Pair<Boolean, String> = Pair(true, "")
 
     suspend fun onlineStaff(api: Boolean): Component {
         val staffNames: Map<String, List<String>> = if (api) {

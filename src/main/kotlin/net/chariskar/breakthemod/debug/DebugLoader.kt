@@ -18,6 +18,8 @@
 package net.chariskar.breakthemod.debug
 
 import com.mojang.brigadier.CommandDispatcher
+import io.github.oshai.kotlinlogging.KotlinLogging
+import net.chariskar.breakthemod.Breakthemod
 import net.chariskar.breakthemod.client.models.Notification
 import net.chariskar.breakthemod.client.models.NotificationTypes
 import net.chariskar.breakthemod.client.modules.NotificationManager
@@ -29,18 +31,20 @@ import net.chariskar.breakthemod.debug.commands.LoadModule
 import net.chariskar.breakthemod.debug.commands.UnloadModule
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
-import org.slf4j.Logger
-import org.slf4j.LoggerFactory
 
 class DebugLoader {
-    val logger: Logger = LoggerFactory.getLogger("breakthemod")
+    val logger = KotlinLogging.logger("breakthemod")
 
     fun loadDebugCommands() {
         val commands = listOf(Debug, CacheDebug, LoadModule, UnloadModule, GetConfig, GetNotifications)
 
         ClientCommandRegistrationCallback.EVENT.register(
             ClientCommandRegistrationCallback { dispatcher: CommandDispatcher<FabricClientCommandSource>, _ ->
-                commands.forEach { it.register(dispatcher) }
+                commands.forEach {
+                    it.register(dispatcher)
+                    logger.debug { "Registered command ${it.name}" }
+                }
+                logger.debug { "Finished registering ${Breakthemod.commands.size} commands." }
             }
         )
     }
@@ -52,6 +56,6 @@ class DebugLoader {
             NotificationTypes.UsingDebug
         )
         NotificationManager.notifications.add(debugNotification)
-        logger.warn("Debugging tools active be warned.")
+        logger.warn { "Debugging tools have been enabled." }
     }
 }

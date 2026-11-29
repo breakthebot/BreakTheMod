@@ -32,6 +32,7 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import net.chariskar.breakthemod.Breakthemod
 import net.chariskar.breakthemod.client.api.providers.MessageProvider
 import net.chariskar.breakthemod.client.api.providers.ServerUtilsProvider
 import net.chariskar.breakthemod.client.utils.Config
@@ -79,7 +80,10 @@ abstract class BaseCommand(
      * @param ctx The command source.
      * @return A pair consisting of a boolean if the prerequisites are met and the message if they aren't.
      * */
-    protected open fun preRequisites(ctx: CommandContext<FabricClientCommandSource>): Pair<Boolean, String> = Pair(true, "")
+    protected open fun preRequisites(ctx: CommandContext<FabricClientCommandSource>): Pair<Boolean, String> {
+        if (!Breakthemod.apiKeyPresent) return Pair(false, "No API key present.")
+        return Pair(true, "")
+    }
 
     /**
      * @param ctx the command Context.

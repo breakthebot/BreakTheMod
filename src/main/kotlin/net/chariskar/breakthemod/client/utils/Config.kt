@@ -35,13 +35,14 @@ import org.breakthebot.breakthelibrary.utils.Config as LConfig
 object Config {
     lateinit var configFile: File
 
+    var config: ConfigData = ConfigData()
+        private set
+
     val json = Json {
         prettyPrint = true
         ignoreUnknownKeys = true
         encodeDefaults = false
     }
-
-    var config: ConfigData = ConfigData()
 
     val features
         get() = config.features
@@ -127,8 +128,4 @@ object Config {
         )
         ConfigHandler.setup(config.libraryConfig)
     }
-}
-
-fun Config.save() {
-    Config.saveConfig(this.config)
 }

@@ -109,17 +109,27 @@ object GotoCommand : BaseCommand(
                         continue@loop
                     }.getOrNull()!!
 
+                val capitals = mutableListOf<String>()
+
                 for (town in townDetails) {
                     val status = town.status
 
                     if (status.isPublic && status.canOutsidersSpawn) {
                         validTowns.add(town.name)
                     } else if (status.isCapital) {
-                        val nation = TownyAPI.getNation(town.nation?.name!!).getOrNull()
-                        if (nation?.status?.isPublic == true) {
-                            validTowns.add(town.name)
-                        }
+                        capitals.add(town.nation?.name!!)
                     }
+                }
+
+                if (capitals.isNotEmpty()) {
+                    TownyAPI.getNations(capitals)
+                        .mapNotNull { it.getOrNull() }
+                        .flatten()
+                        .forEach {
+                            if (it.status.isPublic) {
+                                validTowns.add(it.name)
+                            }
+                        }
                 }
 
                 if (validTowns.isEmpty()) {

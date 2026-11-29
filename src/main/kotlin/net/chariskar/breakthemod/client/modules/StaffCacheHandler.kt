@@ -80,17 +80,13 @@ object StaffCacheHandler : BaseModule("StaffCacheHandler", "Handles the staff fi
 
         val text = staffFile.readText()
 
-        if (text.isEmpty() || text == "{}") {
-            return storeStaff(ServerAPI.getStaff())
-        }
+        if (text.isEmpty() || text == "{}") return storeStaff(ServerAPI.getStaff())
 
         val parsed = runCatching {
             json.decodeFromString<StaffCacheFile>(text)
         }.getOrNull()
 
-        if (parsed == null) {
-            return storeStaff(ServerAPI.getStaff())
-        }
+        if (parsed == null) return storeStaff(ServerAPI.getStaff())
 
         return parsed.staff.mapValues {
             it.value.map { v -> UUID.fromString(v.toString()) }

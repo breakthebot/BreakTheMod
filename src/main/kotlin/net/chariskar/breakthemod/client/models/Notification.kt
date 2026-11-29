@@ -22,6 +22,7 @@ enum class NotificationTypes {
     UsingAlpha,
     UsingDebug,
     UpdateAvailable,
+    NoAPIKeyDetected,
 }
 
 /**
@@ -38,5 +39,6 @@ data class Notification(
         NotificationTypes.UsingAlpha -> "You are using a alpha version of breakthemod."
         NotificationTypes.UsingDebug -> "The breakthemod debug toolkit is active."
         NotificationTypes.UpdateAvailable -> "There is a new breakthemod version available."
+        NotificationTypes.NoAPIKeyDetected -> "You have not put an api key, and therefore you cannot use the API functions."
     }
 }

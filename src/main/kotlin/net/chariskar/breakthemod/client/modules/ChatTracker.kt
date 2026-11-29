@@ -131,7 +131,6 @@ object ChatTracker : BaseModule(
 
         if (matcher.find()) {
             val name: String = matcher.group(1) ?: return ChatChannel.GLOBAL
-
             return ChatChannel.getOrDefault(name)
         } else {
             return ChatChannel.GLOBAL

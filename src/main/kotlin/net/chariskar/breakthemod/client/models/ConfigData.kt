@@ -29,7 +29,7 @@ data class ConfigData(
     var options: Boolean = false,
     var features: Features = Features(),
     var libraryConfig: LConfig = LConfig(),
-    val notifications: MutableMap<String, Boolean> = mutableMapOf(),
+    var apiKey: String = "",
 ) {
     override fun toString(): String = Config.json.encodeToString(this)
 }

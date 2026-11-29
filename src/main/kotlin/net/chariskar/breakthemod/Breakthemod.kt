@@ -30,6 +30,8 @@ import net.chariskar.breakthemod.client.commands.LastSeen
 import net.chariskar.breakthemod.client.commands.Locate
 import net.chariskar.breakthemod.client.commands.OnlineStaff
 import net.chariskar.breakthemod.client.commands.Townless
+import net.chariskar.breakthemod.client.models.Notification
+import net.chariskar.breakthemod.client.models.NotificationTypes
 import net.chariskar.breakthemod.client.modules.Cache
 import net.chariskar.breakthemod.client.modules.ChatTracker
 import net.chariskar.breakthemod.client.modules.LoginActions
@@ -42,6 +44,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.client.Minecraft
+import org.breakthebot.breakthelibrary.BreakTheLibrary
 import java.io.File
 import kotlin.jvm.optionals.getOrElse
 
@@ -95,6 +98,12 @@ class Breakthemod : ClientModInitializer {
         Config.setFile(file)
 
         Config.loadConfig()
+
+        BreakTheLibrary.setApiKey(Config.config.apiKey)
+
+        if (BreakTheLibrary.apiKey.isBlank()) {
+            NotificationManager.notifications.add(Notification("No API key", NotificationTypes.NoAPIKeyDetected))
+        }
 
         commands.addAll(
             listOf(
@@ -157,5 +166,8 @@ class Breakthemod : ClientModInitializer {
 
         val modConfig: Path
             get() = Path(Minecraft.getInstance().gameDirectory.path, "config", "breakthemod")
+
+        val apiKeyPresent: Boolean
+            get() = BreakTheLibrary.apiKey.isNotBlank()
     }
 }

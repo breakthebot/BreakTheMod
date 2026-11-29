@@ -81,9 +81,7 @@ object Townless : BaseCommand(
     }
 
     override fun preRequisites(ctx: CommandContext<FabricClientCommandSource>): Pair<Boolean, String> {
-        if (!isEarthMc()) {
-            return Pair(false, "You need to be on EarthMc to use this feature.")
-        }
+        if (!isEarthMc()) return Pair(false, "You need to be on EarthMc to use this feature.")
         return super.preRequisites(ctx)
     }
 }

@@ -19,6 +19,7 @@ package net.chariskar.breakthemod.client.modules
 
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import net.chariskar.breakthemod.Breakthemod
 import net.chariskar.breakthemod.client.api.BaseModule
 import net.chariskar.breakthemod.client.utils.Config
 import net.chariskar.breakthemod.client.utils.Schedule
@@ -72,7 +73,7 @@ object Cache : BaseModule(
                         "playerCacheUpdate",
                         {
                             logger.info { "Cache started." }
-                            if (!enabled) return@Schedule
+                            if (!enabled || !Breakthemod.apiKeyPresent) return@Schedule
                             runTask()
                         },
                         3.minutes
