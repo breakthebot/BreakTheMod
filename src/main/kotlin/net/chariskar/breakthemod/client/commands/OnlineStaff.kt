@@ -53,7 +53,7 @@ object OnlineStaff : BaseCommand(
                             if (!isModEnabled()) return@Command 0
 
                             val arg = context.getArgument("api", String::class.java) == "api"
-                            if (Breakthemod.apiKeyPresent) {
+                            if (!Breakthemod.apiKeyPresent) {
                                 sendError("No API key present.")
                                 return@Command 0
                             }

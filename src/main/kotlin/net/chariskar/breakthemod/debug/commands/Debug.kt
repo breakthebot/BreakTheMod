@@ -24,11 +24,14 @@ import net.chariskar.breakthemod.client.modules.Cache
 import net.chariskar.breakthemod.client.utils.WaypointUtil
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 import net.minecraft.network.chat.Component
+import org.breakthebot.breakthelibrary.BreakTheLibrary
 
 object Debug : BaseCommand(
     "debugInfo",
     "Debug overview of breakthemod."
 ) {
+    override fun preRequisites(ctx: CommandContext<FabricClientCommandSource>): Pair<Boolean, String> = Pair(true, "")
+
     val commandNames: List<String>
         get() = Breakthemod.commands.map { it.name }
 
@@ -39,6 +42,9 @@ object Debug : BaseCommand(
         if (!Breakthemod.debug) return 0
 
         sendMessage(Component.literal("Version: ${Breakthemod.version}"))
+
+        sendMessage(Component.literal("API key status: ${Breakthemod.apiKeyPresent}"))
+        sendMessage(Component.literal("API key: ${BreakTheLibrary.apiKey}"))
 
         sendMessage("Loaded commands [${commandNames.size}]: $commandNames.")
         sendMessage("Loaded modules [${moduleNames.size}]: $moduleNames.")

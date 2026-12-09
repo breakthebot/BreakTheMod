@@ -26,6 +26,8 @@ object GetNotifications : BaseCommand(
     "getNotifications",
     "Display the notifications"
 ) {
+    override fun preRequisites(ctx: CommandContext<FabricClientCommandSource>): Pair<Boolean, String> = Pair(true, "")
+
     override fun execute(ctx: CommandContext<FabricClientCommandSource>): Int {
         if (NotificationManager.notifications.isEmpty()) {
             sendMessage("No notifications.")

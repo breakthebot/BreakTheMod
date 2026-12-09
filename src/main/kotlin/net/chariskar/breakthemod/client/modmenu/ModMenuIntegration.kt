@@ -26,7 +26,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
 import org.breakthebot.breakthelibrary.BreakTheLibrary
 
-object ModMenuIntegration : ModMenuApi {
+class ModMenuIntegration : ModMenuApi {
 
     fun createConfigScreen(parent: Screen): Screen {
         val builder = ConfigBuilder.create()

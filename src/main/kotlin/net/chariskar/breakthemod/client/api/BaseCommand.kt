@@ -76,13 +76,16 @@ abstract class BaseCommand(
     fun getCommandDescription() = "$name $usageSuffix: $description"
 
     /**
-     * The checks that should be run before the command is run (it shouldn't exit the command just return a message to display to the user.).
-     * @param ctx The command source.
-     * @return A pair consisting of a boolean if the prerequisites are met and the message if they aren't.
+     * Safeguards that commands are executed only when the pre-requisites are met.
+     *
+     * @return Left side, if the pre-requisites are met, right side the message if they aren't.
      * */
-    protected open fun preRequisites(ctx: CommandContext<FabricClientCommandSource>): Pair<Boolean, String> {
-        if (!Breakthemod.apiKeyPresent) return Pair(false, "No API key present.")
-        return Pair(true, "")
+    protected open fun preRequisites(
+        ctx: CommandContext<FabricClientCommandSource>,
+    ): Pair<Boolean, String> = if (Breakthemod.apiKeyPresent) {
+        true to ""
+    } else {
+        false to "No API key present."
     }
 
     /**

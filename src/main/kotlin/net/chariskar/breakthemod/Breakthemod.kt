@@ -168,6 +168,6 @@ class Breakthemod : ClientModInitializer {
             get() = Path(Minecraft.getInstance().gameDirectory.path, "config", "breakthemod")
 
         val apiKeyPresent: Boolean
-            get() = BreakTheLibrary.apiKey.isNotBlank()
+            get() = BreakTheLibrary.apiKey != ""
     }
 }

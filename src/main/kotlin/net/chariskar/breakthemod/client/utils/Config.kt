@@ -20,6 +20,7 @@ package net.chariskar.breakthemod.client.utils
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.serialization.json.Json
 import net.chariskar.breakthemod.client.models.ConfigData
+import org.breakthebot.breakthelibrary.BreakTheLibrary
 import org.breakthebot.breakthelibrary.utils.ConfigHandler
 import java.io.File
 import org.breakthebot.breakthelibrary.utils.Config as LConfig
@@ -127,5 +128,9 @@ object Config {
             staffUrl
         )
         ConfigHandler.setup(config.libraryConfig)
+    }
+
+    fun setApiKey(key: String) {
+        BreakTheLibrary.setApiKey(key)
     }
 }

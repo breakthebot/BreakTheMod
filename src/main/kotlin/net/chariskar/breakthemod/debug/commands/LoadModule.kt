@@ -29,6 +29,7 @@ object LoadModule : BaseCommand(
     "loadModule",
     "Load any module."
 ) {
+    override fun preRequisites(ctx: CommandContext<FabricClientCommandSource>): Pair<Boolean, String> = Pair(true, "")
 
     override fun register(dispatcher: CommandDispatcher<FabricClientCommandSource>) {
         super.register<String>(

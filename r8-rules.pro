@@ -18,4 +18,5 @@
 
 -dontobfuscate
 -dontoptimize
--dontwarn *
+-dontwarn ch.qos.**
+-dontwarn xaero.**
