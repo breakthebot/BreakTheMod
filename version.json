@@ -22,6 +22,12 @@
   },
     {
       "version": "1.6.5-BETA",
+      "latest": false,
+      "release": true,
+      "mcVer": "26.2"
+    },
+    {
+      "version": "1.6.5",
       "latest": true,
       "release": true,
       "mcVer": "26.2"
