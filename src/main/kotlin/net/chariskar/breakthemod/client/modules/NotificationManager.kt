@@ -20,27 +20,17 @@ package net.chariskar.breakthemod.client.modules
 import net.chariskar.breakthemod.Breakthemod.Companion.version
 import net.chariskar.breakthemod.client.api.BaseModule
 import net.chariskar.breakthemod.client.models.Notification
-import net.chariskar.breakthemod.client.models.NotificationTypes
 
 object NotificationManager : BaseModule("NotificationManager", "Manages all of the mod notifications.", true) {
-
     val notifications: HashSet<Notification> = hashSetOf()
 
     override fun enable() {
         if (version.contains("ALPHA")) {
-            val alphaNotification = Notification(
-                "Alpha",
-                NotificationTypes.UsingAlpha
-            )
-            notifications.add(alphaNotification)
+            notifications.add(Notification.UsingAlpha)
         }
 
         if (version.contains("BETA")) {
-            val betaNotification = Notification(
-                "Beta",
-                NotificationTypes.UsingBeta
-            )
-            notifications.add(betaNotification)
+            notifications.add(Notification.UsingBeta)
         }
     }
 }

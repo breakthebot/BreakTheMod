@@ -19,8 +19,7 @@ package net.chariskar.breakthemod.client.modules
 
 import kotlinx.coroutines.runBlocking
 import net.chariskar.breakthemod.client.api.BaseModule
-import net.chariskar.breakthemod.client.models.AutoHudType
-import net.chariskar.breakthemod.client.utils.Config
+import net.chariskar.breakthemod.client.models.getMessage
 import net.chariskar.breakthemod.client.utils.Schedule
 import net.chariskar.breakthemod.client.utils.Scheduler
 import net.chariskar.breakthemod.client.utils.UpdateUtility
@@ -37,40 +36,23 @@ object LoginActions : BaseModule(
     "LoginActions",
     "Executes all login actions.",
 ) {
-
     override fun enable() {
         ClientPlayConnectionEvents.JOIN.register(
             ClientPlayConnectionEvents.Join { _: ClientPacketListener?, _: PacketSender?, _: Minecraft ->
-                val task = Schedule(
-                    "LoginActions",
-                    {
-                        if (!isEarthMc()) return@Schedule
-                        autoHud()
-                        checkUpdates()
-                        sendNotifications()
-                    },
-                    10.seconds
-                )
+                val task =
+                    Schedule(
+                        "LoginActions",
+                        {
+                            if (!isEarthMc()) return@Schedule
+                            checkUpdates()
+                            sendNotifications()
+                        },
+                        10.seconds
+                    )
 
                 Scheduler.schedule(task)
             }
         )
-    }
-
-    /** Enables the hud on join.*/
-    fun autoHud() {
-        val hud = Config.features.hudType
-
-        if (hud == AutoHudType.None) {
-            return
-        }
-
-        val command = when (hud) {
-            AutoHudType.PermHud -> "plot perm hud"
-            AutoHudType.MapHud -> "towny map hud"
-        }
-
-        client.connection?.sendCommand(command)
     }
 
     /** Check for any available breakthemod updates. */

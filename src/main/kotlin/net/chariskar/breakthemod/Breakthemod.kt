@@ -21,23 +21,9 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.io.files.Path
 import net.chariskar.breakthemod.client.api.BaseCommand
 import net.chariskar.breakthemod.client.api.BaseModule
-import net.chariskar.breakthemod.client.commands.Calculate
-import net.chariskar.breakthemod.client.commands.DiscordId
-import net.chariskar.breakthemod.client.commands.FindPlayer
-import net.chariskar.breakthemod.client.commands.GotoCommand
-import net.chariskar.breakthemod.client.commands.Help
-import net.chariskar.breakthemod.client.commands.LastSeen
-import net.chariskar.breakthemod.client.commands.Locate
-import net.chariskar.breakthemod.client.commands.OnlineStaff
-import net.chariskar.breakthemod.client.commands.Townless
+import net.chariskar.breakthemod.client.commands.*
 import net.chariskar.breakthemod.client.models.Notification
-import net.chariskar.breakthemod.client.models.NotificationTypes
-import net.chariskar.breakthemod.client.modules.Cache
-import net.chariskar.breakthemod.client.modules.ChatTracker
-import net.chariskar.breakthemod.client.modules.LoginActions
-import net.chariskar.breakthemod.client.modules.NearbyEngine
-import net.chariskar.breakthemod.client.modules.NotificationManager
-import net.chariskar.breakthemod.client.modules.StaffCacheHandler
+import net.chariskar.breakthemod.client.modules.*
 import net.chariskar.breakthemod.client.utils.Config
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
@@ -49,7 +35,6 @@ import java.io.File
 import kotlin.jvm.optionals.getOrElse
 
 class Breakthemod : ClientModInitializer {
-
     val logger = KotlinLogging.logger { }
 
     private fun loadCommands() {
@@ -85,16 +70,17 @@ class Breakthemod : ClientModInitializer {
     }
 
     override fun onInitializeClient() {
-        val file = File(
-            Minecraft.getInstance().gameDirectory,
-            "config/breakthemod_config.json"
-        ).apply {
-            parentFile?.mkdirs()
-            if (!exists()) {
-                writeText("{}")
-                logger.info { "Created empty config file." }
+        val file =
+            File(
+                Minecraft.getInstance().gameDirectory,
+                "config/breakthemod_config.json"
+            ).apply {
+                parentFile?.mkdirs()
+                if (!exists()) {
+                    writeText("{}")
+                    logger.info { "Created empty config file." }
+                }
             }
-        }
         Config.setFile(file)
 
         Config.loadConfig()
@@ -102,7 +88,7 @@ class Breakthemod : ClientModInitializer {
         BreakTheLibrary.setApiKey(Config.config.apiKey)
 
         if (BreakTheLibrary.apiKey.isBlank()) {
-            NotificationManager.notifications.add(Notification("No API key", NotificationTypes.NoAPIKeyDetected))
+            NotificationManager.notifications.add(Notification.NoAPIKeyDetected)
         }
 
         commands.addAll(
@@ -120,8 +106,7 @@ class Breakthemod : ClientModInitializer {
                 ChatTracker,
                 LoginActions,
                 StaffCacheHandler,
-                Cache,
-                NearbyEngine
+                Cache
             )
         )
 
@@ -144,10 +129,12 @@ class Breakthemod : ClientModInitializer {
             private set
 
         val version: String
-            get() = FabricLoader.getInstance()
-                .getModContainer("breakthemod")
-                .map { it.metadata.version.friendlyString + if (debug) "-DEBUG" else "" }
-                .getOrElse { "unknown" }
+            get() =
+                FabricLoader
+                    .getInstance()
+                    .getModContainer("breakthemod")
+                    .map { it.metadata.version.friendlyString + if (debug) "-DEBUG" else "" }
+                    .getOrElse { "unknown" }
 
         val modules: List<BaseModule>
             field: MutableList<BaseModule> = mutableListOf()
@@ -158,11 +145,13 @@ class Breakthemod : ClientModInitializer {
             get() = Minecraft.getInstance().user.name
 
         val onlinePlayers: List<String>
-            get() = Minecraft.getInstance()
-                .connection
-                ?.onlinePlayers
-                ?.mapNotNull { it.profile.name.toString() }
-                .orEmpty()
+            get() =
+                Minecraft
+                    .getInstance()
+                    .connection
+                    ?.onlinePlayers
+                    ?.mapNotNull { it.profile.name.toString() }
+                    .orEmpty()
 
         val modConfig: Path
             get() = Path(Minecraft.getInstance().gameDirectory.path, "config", "breakthemod")

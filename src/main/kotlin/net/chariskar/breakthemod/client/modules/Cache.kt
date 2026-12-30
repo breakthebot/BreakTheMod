@@ -105,17 +105,20 @@ object Cache : BaseModule(
     private suspend fun updatePlayers() {
         playerCache.clear()
 
-        val players = client.connection!!
-            .onlinePlayers
-            .map { it.profile.id.toString() }
+        val players =
+            client.connection!!
+                .onlinePlayers
+                .map { it.profile.id.toString() }
 
-        val apiPlayers = TownyAPI.getPlayers(players)
-            .flatMap {
-                it
-                    .logError()
-                    .getOrNull()
-                    .orEmpty()
-            }
+        val apiPlayers =
+            TownyAPI
+                .getPlayers(players)
+                .flatMap {
+                    it
+                        .logError()
+                        .getOrNull()
+                        .orEmpty()
+                }
 
         apiPlayers.forEach {
             playerCache[it.name] = it
@@ -130,15 +133,18 @@ object Cache : BaseModule(
         townNameCache.clear()
         nationNameCache.clear()
 
-        TownyAPI.getAllPlayers()
+        TownyAPI
+            .getAllPlayers()
             .onSuccess { playerNameCache.addAll(it.map { p -> p.name }) }
             .logError()
 
-        TownyAPI.getAllTowns()
+        TownyAPI
+            .getAllTowns()
             .onSuccess { townNameCache.addAll(it.map { t -> t.name }) }
             .logError()
 
-        TownyAPI.getAllNations()
+        TownyAPI
+            .getAllNations()
             .onSuccess { nationNameCache.addAll(it.map { n -> n.name }) }
             .logError()
 

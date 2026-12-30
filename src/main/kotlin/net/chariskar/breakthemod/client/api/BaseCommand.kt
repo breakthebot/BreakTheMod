@@ -39,12 +39,8 @@ import net.chariskar.breakthemod.client.utils.Config
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 import net.minecraft.client.Minecraft
 import org.breakthebot.breakthelibrary.models.APIResult
-import java.util.Locale
+import java.util.*
 import java.util.concurrent.CompletableFuture
-
-private object CommandScope {
-    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-}
 
 /**
  * Base for commands.
@@ -69,7 +65,7 @@ abstract class BaseCommand(
         }
     }
 
-    val scope = CoroutineScope(CommandScope.scope.coroutineContext + handler)
+    val scope = CoroutineScope(coroutineScope.coroutineContext + handler)
 
     fun getUsage() = "/$name $usageSuffix"
 
@@ -202,5 +198,7 @@ abstract class BaseCommand(
         @JvmStatic
         protected val client: Minecraft
             get() = Minecraft.getInstance()
+
+        val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     }
 }

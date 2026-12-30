@@ -23,7 +23,6 @@ import kotlinx.serialization.serializer
 import net.chariskar.breakthemod.Breakthemod
 import net.chariskar.breakthemod.client.api.providers.MessageProvider
 import net.chariskar.breakthemod.client.models.Notification
-import net.chariskar.breakthemod.client.models.NotificationTypes
 import net.chariskar.breakthemod.client.modules.NotificationManager
 import net.minecraft.client.Minecraft
 import org.breakthebot.breakthelibrary.api.APIClient
@@ -45,10 +44,13 @@ object UpdateUtility : MessageProvider {
     val logger = KotlinLogging.logger("breakthemod")
 
     suspend fun checkVersion() {
-        val file = APIClient.getRequest(
-            "https://raw.githubusercontent.com/breakthebot/BreakTheMod/refs/heads/master/version.json",
-            serializer<VersionFile>()
-        ).getOrNull()?.versions
+        val file =
+            APIClient
+                .getRequest(
+                    "https://raw.githubusercontent.com/breakthebot/BreakTheMod/refs/heads/master/version.json",
+                    serializer<VersionFile>()
+                ).getOrNull()
+                ?.versions
 
         if (file == null) {
             logger.warn { "Unable to reach github version file." }
@@ -56,17 +58,13 @@ object UpdateUtility : MessageProvider {
         }
         val latest = file.first { it.latest }
         val verString = Breakthemod.version.split("-")[0]
-        val notification = Notification(
-            "UpdateAvailable",
-            notificationType = NotificationTypes.UpdateAvailable
-        )
 
         if (
             latest.version != verString &&
             latest.release &&
             latest.mcVer == Minecraft.getInstance().launchedVersion
         ) {
-            NotificationManager.notifications.add(notification)
+            NotificationManager.notifications.add(Notification.UpdateAvailable)
         }
     }
 }

@@ -17,7 +17,7 @@
 
 package net.chariskar.breakthemod.client.models
 
-enum class NotificationTypes {
+enum class Notification {
     UsingBeta,
     UsingAlpha,
     UsingDebug,
@@ -25,20 +25,10 @@ enum class NotificationTypes {
     NoAPIKeyDetected,
 }
 
-/**
- * Represents a notification from the mod.
- * @property notificationType The type of the notification.
- * */
-data class Notification(
-    val name: String,
-    val notificationType: NotificationTypes,
-) {
-
-    fun getMessage() = when (notificationType) {
-        NotificationTypes.UsingBeta -> "You are using a beta version of breakthemod."
-        NotificationTypes.UsingAlpha -> "You are using a alpha version of breakthemod."
-        NotificationTypes.UsingDebug -> "The breakthemod debug toolkit is active."
-        NotificationTypes.UpdateAvailable -> "There is a new breakthemod version available."
-        NotificationTypes.NoAPIKeyDetected -> "You have not put an api key, and therefore you cannot use the API functions."
-    }
+fun Notification.getMessage() = when (this) {
+    Notification.UsingBeta -> "You are using a beta version of breakthemod."
+    Notification.UsingAlpha -> "You are using a alpha version of breakthemod."
+    Notification.UsingDebug -> "The breakthemod debug toolkit is active."
+    Notification.UpdateAvailable -> "There is a new breakthemod version available."
+    Notification.NoAPIKeyDetected -> "You have not put an api key, and therefore you cannot use the API functions. Please set an API key from the settings menu."
 }

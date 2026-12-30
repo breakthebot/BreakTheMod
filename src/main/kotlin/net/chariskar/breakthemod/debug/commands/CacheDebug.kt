@@ -29,7 +29,6 @@ object CacheDebug : BaseCommand(
     "cacheDebug",
     "Retrieve users from the cache."
 ) {
-
     override fun execute(ctx: CommandContext<FabricClientCommandSource>): Int {
         val name: String = ctx.getArgument("name", String::class.java)
         sendMessage(

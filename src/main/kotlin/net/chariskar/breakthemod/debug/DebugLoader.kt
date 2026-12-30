@@ -21,14 +21,8 @@ import com.mojang.brigadier.CommandDispatcher
 import io.github.oshai.kotlinlogging.KotlinLogging
 import net.chariskar.breakthemod.Breakthemod
 import net.chariskar.breakthemod.client.models.Notification
-import net.chariskar.breakthemod.client.models.NotificationTypes
 import net.chariskar.breakthemod.client.modules.NotificationManager
-import net.chariskar.breakthemod.debug.commands.CacheDebug
-import net.chariskar.breakthemod.debug.commands.Debug
-import net.chariskar.breakthemod.debug.commands.GetConfig
-import net.chariskar.breakthemod.debug.commands.GetNotifications
-import net.chariskar.breakthemod.debug.commands.LoadModule
-import net.chariskar.breakthemod.debug.commands.UnloadModule
+import net.chariskar.breakthemod.debug.commands.*
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 
@@ -51,11 +45,7 @@ class DebugLoader {
 
     fun loadDebug() {
         loadDebugCommands()
-        val debugNotification = Notification(
-            "debug",
-            NotificationTypes.UsingDebug
-        )
-        NotificationManager.notifications.add(debugNotification)
+        NotificationManager.notifications.add(Notification.UsingDebug)
         logger.warn { "Debugging tools have been enabled." }
     }
 }
